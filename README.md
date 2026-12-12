@@ -508,8 +508,4 @@ ExportMate AI is an AI-powered research assistance tool. It identifies companies
 
 All research results, contact details, buyer scores, and generated email drafts should be independently reviewed before business use.
 
-**Discover Global Buyers. Research Smarter. Export Further.**
-=======
-# ExportMateAI
-AI-powered international B2B buyer discovery and export intelligence agent using Olostep and LLMs
->>>>>>> d9b86da832f8194cadba7a01993edb1b96e24053
+
