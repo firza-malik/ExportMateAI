@@ -1,24 +1,101 @@
-# Secrets: NEVER commit these
+
+# ==============================
+# Secrets and environment files
+# ==============================
 .env
 .env.*
 !.env.example
+.envrc
+.streamlit/secrets.toml
 
-# Python
+# ==============================
+# Python environments
+# ==============================
 venv/
-__pycache__/
-*.pyc
-.pytest_cache/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+conda-meta/
 
-# Local data (research history may contain scraped business info)
+# ==============================
+# Python cache and compiled files
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.pyre/
+.dmypy.json
+.pyright/
+
+# ==============================
+# Local databases and research data
+# ==============================
 data/*.db
 data/*.sqlite
 data/*.csv
 !data/.gitkeep
+instance/
+db.sqlite3
+db.sqlite3-journal
 
+# ==============================
+# Testing and coverage
+# ==============================
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.cache/
+.cover/
+coverage.xml
+nosetests.xml
 
-.streamlit/secrets.toml
+# ==============================
+# Build and distribution
+# ==============================
+build/
+dist/
+downloads/
+.eggs/
+*.egg
+*.egg-info/
+wheels/
+share/python-wheels/
+pip-wheel-metadata/
+.Python
 
+# ==============================
+# Jupyter
+# ==============================
+.ipynb_checkpoints/
 
-# IDE / OS
+# ==============================
+# IDE and editors
+# ==============================
 .vscode/
+.idea/
+.spyderproject
+.spyproject
+.ropeproject
+tempCodeRunnerFile.py
+
+# ==============================
+# OS files
+# ==============================
 .DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Logs and temporary files
+# ==============================
+*.log
+*.tmp
+*.bak
