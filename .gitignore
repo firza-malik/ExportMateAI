@@ -1,0 +1,24 @@
+# Secrets: NEVER commit these
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local data (research history may contain scraped business info)
+data/*.db
+data/*.sqlite
+data/*.csv
+!data/.gitkeep
+
+
+.streamlit/secrets.toml
+
+
+# IDE / OS
+.vscode/
+.DS_Store
