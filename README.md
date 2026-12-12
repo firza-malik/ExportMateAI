@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # ExportMate AI 🌍
 
 **Discover Global Buyers. Research Smarter. Export Further.**
