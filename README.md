@@ -469,7 +469,7 @@ We aim to be transparent about the current limitations.
 ![Email Generator](screenshots/email_generator.png)
 
 ### 6. Search History
-![Search History](screenshots/history.png)
+![Search History](screenshots/histroy.png.png)
 
 
 ---
