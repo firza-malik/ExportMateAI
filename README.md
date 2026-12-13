@@ -3,9 +3,6 @@
 
 **Discover Global Buyers. Research Smarter. Export Further.**
 
-🚀 **Live Demo:** [Launch ExportMate AI](https://exportmateai-k2prvwbvtltqclj4ykvkxr.streamlit.app/)
-
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://exportmateai-k2prvwbvtltqclj4ykvkxr.streamlit.app/)
 
 ExportMate AI is an AI-powered buyer discovery and research agent designed to help Pakistani exporters identify potential international B2B buyers.
 
