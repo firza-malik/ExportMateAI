@@ -449,27 +449,25 @@ We aim to be transparent about the current limitations.
 - Buyer scores indicate research relevance, not confirmed purchasing intent.
 - Cold-email laws vary by country, including Germany and the European Union. Users must verify applicable requirements before contacting companies. This project does not provide legal advice.
 
----
+## Screenshots and Demo
 
-## 📸 Screenshots and Demo
-
-Screenshots can be added after running the application.
-
-Suggested screenshots:
-
-1. Main Dashboard
-2. Find Buyers form
-3. Buyer Research Results
-4. Buyer Details
-5. Email Generator
-
-Place screenshots in a `screenshots/` directory and reference them here.
-
-Example:
-
-```markdown
+### 1. Main Dashboard
 ![ExportMate AI Dashboard](screenshots/dashboard.png)
-```
+
+### 2. Find Buyers Form
+![Find Buyers Form](screenshots/find_buyers.png)
+
+### 3. Buyer Research Results
+![Buyer Research Results](screenshots/buyer_results.png)
+
+### 4. Buyer Details
+![Buyer Details](screenshots/buyer_details.png)
+
+### 5. Email Generator
+![Email Generator](screenshots/email_generator.png)
+
+### 6. Search History
+![Search History](screenshots/history.png)
 
 ---
 
