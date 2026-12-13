@@ -115,13 +115,11 @@ class Settings:
         ).strip(),
         repr=False,
     )
-
-    # LLM configuration
     llm_provider: str = field(
-        default_factory=lambda: os.getenv(
-            "LLM_PROVIDER", "qwen"
-        ).strip(),
-    )
+       default_factory=lambda: os.getenv(
+         "LLM_PROVIDER", "google"
+     ).strip(),
+  )
 
     llm_base_url: str = field(
         default_factory=lambda: os.getenv(
