@@ -227,6 +227,7 @@ def _status_for(category: str, role: str) -> str:
     return "Potential buyer (unverified)"
 
 
+
 def finalize(raw: RawAnalysis, company: ResearchedCompany, allowed_urls: list[str],
              model_name: str) -> BuyerAnalysis:
     notes: list[str] = []
@@ -239,35 +240,74 @@ def finalize(raw: RawAnalysis, company: ResearchedCompany, allowed_urls: list[st
     total = sum(criteria.values())
 
     if raw.company_role in SUPPLIER_ROLES and total > SUPPLIER_CAP:
-        notes.append(f"Score capped at {SUPPLIER_CAP} (AI ratings added up to {total}): "
-                     "the company looks like a supplier or marketplace, not a buyer.")
+        notes.append(
+            f"Score capped at {SUPPLIER_CAP} (AI ratings added up to {total}): "
+            "the company looks like a supplier or marketplace, not a buyer."
+        )
         total = SUPPLIER_CAP
 
-    
     cand = company.candidate
-    haystack = _norm(f"{company.page.markdown} {cand.title} {cand.description}")
+    haystack = _norm(
+        f"{company.page.markdown} {cand.title} {cand.description}"
+    )
     allowed = set(allowed_urls)
+
     evidence: list[Evidence] = []
     dropped = 0
+    seen_evidence: set[tuple[str, str]] = set()
+
+    # Validate source URLs and remove duplicate evidence.
     for e in raw.evidence:
         url = _safe_norm(e.source_url)
+
         if url not in allowed:
             dropped += 1
             continue
+
+        evidence_key = (url, _norm(e.quote))
+
+        if evidence_key[1] and evidence_key in seen_evidence:
+            continue
+
+        if evidence_key[1]:
+            seen_evidence.add(evidence_key)
+
         verified = bool(e.quote) and _norm(e.quote) in haystack
-        evidence.append(Evidence(statement=e.statement, quote=e.quote,
-                                 source_url=url, quote_verified=verified))
+
+        evidence.append(
+            Evidence(
+                statement=e.statement,
+                quote=e.quote,
+                source_url=url,
+                quote_verified=verified,
+            )
+        )
+
     if dropped:
-        notes.append(f"{dropped} evidence item(s) discarded: they cited a URL that was not researched.")
-    verified_count = sum(1 for e in evidence if e.quote_verified)
+        notes.append(
+            f"{dropped} evidence item(s) discarded: "
+            "they cited a URL that was not researched."
+        )
+
+    verified_count = sum(
+        1 for e in evidence if e.quote_verified
+    )
 
     confidence = raw.confidence
+
     if verified_count == 0 and confidence != "Low":
         confidence = "Low"
-        notes.append("No quote could be matched to the page text, so confidence was set to Low.")
+        notes.append(
+            "No quote could be matched to the page text, "
+            "so confidence was set to Low."
+        )
+
     if company.injection_flags and confidence == "High":
         confidence = "Medium"
-        notes.append("The website contained instruction-like text (flagged), so confidence was capped at Medium.")
+        notes.append(
+            "The website contained instruction-like text (flagged), "
+            "so confidence was capped at Medium."
+        )
 
     if raw.evidence_quality < MIN_EVIDENCE_QUALITY:
         category = "Insufficient Evidence"
@@ -277,21 +317,31 @@ def finalize(raw: RawAnalysis, company: ResearchedCompany, allowed_urls: list[st
         category = "Potentially Relevant"
     else:
         category = "Weak Match"
+
     if category == "Highly Relevant" and verified_count == 0:
         category = "Potentially Relevant"
-        notes.append("Downgraded from Highly Relevant: no verified quote supports the match.")
+        notes.append(
+            "Downgraded from Highly Relevant: "
+            "no verified quote supports the match."
+        )
 
     return BuyerAnalysis(
-        score=total, criteria=criteria, match_category=category,
+        score=total,
+        criteria=criteria,
+        match_category=category,
         status=_status_for(category, raw.company_role),
         company_role=raw.company_role,
         located_in_target_country=raw.located_in_target_country,
-        business_category=raw.business_category, products_found=raw.products_found,
-        explanation=raw.explanation, evidence=evidence,
+        business_category=raw.business_category,
+        products_found=raw.products_found,
+        explanation=raw.explanation,
+        evidence=evidence,
         missing_information=raw.missing_information,
-        confidence=confidence, notes=notes, ai_generated=True, model_name=model_name,
+        confidence=confidence,
+        notes=notes,
+        ai_generated=True,
+        model_name=model_name,
     )
-
 
 def _unreachable_analysis() -> BuyerAnalysis:
     return BuyerAnalysis(

@@ -26,6 +26,19 @@ def make_company(domain="shop-one.de", markdown=DEFAULT_MD, ok=True, flags=None)
     page = ScrapedPage(url=url, ok=ok, markdown=markdown if ok else "", error="" if ok else "x")
     return ResearchedCompany(candidate=cand, page=page, contacts=ContactInfo(source_url=url),
                              injection_flags=flags or [])
+def test_duplicate_evidence_is_removed():
+    evidence = {
+        "statement": "Sells cotton T-shirts",
+        "quote": "retailer of cotton T-shirts",
+        "source_url": "https://shop-one.de/about",
+    }
+
+    llm = FakeLLM([raw(evidence=[evidence, evidence])])
+    analysis = analyze_company(
+        llm, make_query(), make_company()
+    ).analysis
+
+    assert len(analysis.evidence) == 1
 
 
 def raw(**over) -> dict:
