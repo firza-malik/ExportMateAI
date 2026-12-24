@@ -1,7 +1,8 @@
-<<<<<<< HEAD
+
 # ExportMate AI 🌍
 
 **Discover Global Buyers. Research Smarter. Export Further.**
+
 
 ExportMate AI is an AI-powered buyer discovery and research agent designed to help Pakistani exporters identify potential international B2B buyers.
 
@@ -264,7 +265,7 @@ For API changes and updated specifications, refer to the official [Olostep Docum
 ### 1. Clone the Repository
 
 ```powershell
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/firza-malik/ExportMateAI.git
 cd ExportMateAI
 ```
 
@@ -449,6 +450,7 @@ We aim to be transparent about the current limitations.
 - Buyer scores indicate research relevance, not confirmed purchasing intent.
 - Cold-email laws vary by country, including Germany and the European Union. Users must verify applicable requirements before contacting companies. This project does not provide legal advice.
 
+
 ## Screenshots and Demo
 
 ### 1. Main Dashboard
@@ -467,7 +469,7 @@ We aim to be transparent about the current limitations.
 ![Email Generator](screenshots/email_generator.png)
 
 ### 6. Search History
-![Search History](screenshots/history.png)
+![Search History](screenshots/histroy.png)
 
 ---
 
@@ -507,7 +509,3 @@ ExportMate AI is an AI-powered research assistance tool. It identifies companies
 All research results, contact details, buyer scores, and generated email drafts should be independently reviewed before business use.
 
 **Discover Global Buyers. Research Smarter. Export Further.**
-=======
-# ExportMateAI
-AI-powered international B2B buyer discovery and export intelligence agent using Olostep and LLMs
->>>>>>> d9b86da832f8194cadba7a01993edb1b96e24053
