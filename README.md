@@ -265,7 +265,7 @@ For API changes and updated specifications, refer to the official [Olostep Docum
 ### 1. Clone the Repository
 
 ```powershell
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/firza-malik/ExportMateAI.git
 cd ExportMateAI
 ```
 
