@@ -41,6 +41,7 @@ GENERIC_KEYWORDS = {
     "einkauf", "beschaffung", "lieferant", "lieferanten",
     "marken", "vertrieb", "textilgroßhandel"
 }
+
 SYSTEM_PROMPT = """You are a B2B lead-research analyst for a Pakistani exporter.
 You judge whether a foreign company MAY be a potential buyer. You never confirm purchases.
 
@@ -65,9 +66,11 @@ SCORING (integers only; do NOT output a total, the application adds them up):
 COMPANY ROLE CLASSIFICATION:
 
 1. buyer:
-A retailer, wholesaler, distributor or importer that sources finished products from external manufacturers, brands or suppliers and resells or distributes them.
+A retailer, wholesaler, distributor or importer that purchases finished products from external manufacturers, brands or suppliers, then resells them or distributes them to customers or other businesses.
 
 IMPORTANT:
+- Resellers that purchase products from external suppliers and resell them are potential buyers.
+- A retailer, wholesaler or distributor can be a potential buyer even if it sells the same product category as the exporter.
 - A company selling clothing does NOT automatically mean it manufactures clothing.
 - A wholesaler or distributor can be a potential buyer even if it sells the same product category as the exporter.
 - Do not classify a company as a manufacturer without evidence that it actually manufactures products or operates its own factory.
@@ -99,6 +102,7 @@ OUTPUT: reply with ONE JSON object and nothing else (no markdown fences), using 
   "confidence": "Low"
 }
 """
+
 
 
 class JSONCompleter(Protocol):
